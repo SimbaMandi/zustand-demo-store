@@ -9,7 +9,7 @@ const UserMenu = () => {
 
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span>Jane</span>
+      <span>Simba</span>
       <button
         onClick={handleClick}
         className="rounded-md bg-indigo-500 px-3 py-1 text-white hover:bg-indigo-600"
