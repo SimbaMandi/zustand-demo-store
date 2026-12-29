@@ -1,11 +1,8 @@
 import { Link } from "react-router";
+import { useTaskStore } from "../store/taskStore";
 
 const TaskList = () => {
-  const tasks = [
-    { id: 1, name: "Write project brief" },
-    { id: 2, name: "Review pull request" },
-    { id: 3, name: "Send invoice" },
-  ];
+  const tasks = useTaskStore((state) => state.tasks);
 
   return (
     <section className="mt-12 max-w-md">

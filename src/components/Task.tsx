@@ -1,12 +1,18 @@
-import { Link } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { useTaskStore } from "../store/taskStore";
 
 const Task = () => {
-  const task = {
-    id: 2,
-    name: "try coding",
-  };
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const task = useTaskStore((state) =>
+    state.tasks.find((t) => t.id === Number(id))
+  );
+  const deleteTask = useTaskStore((state) => state.deleteTask);
 
-  const handleDelete = () => { };
+  const handleDelete = () => {
+    deleteTask(Number(id));
+    navigate("/");
+  };
 
   return (
     <main className="flex-1">
