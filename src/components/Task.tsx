@@ -1,10 +1,11 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import { useTaskStore } from "../store/taskStore";
 
 const Task = () => {
-  const task = {
-    id: 2,
-    name: "try coding",
-  };
+  const { id } = useParams();
+  const task = useTaskStore((state) =>
+    state.tasks.find((t) => t.id === Number(id))
+  );
 
   const handleDelete = () => { };
 
